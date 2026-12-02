@@ -1,0 +1,19 @@
+name: Build iPhone IPA
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      
+uses: actions/checkout@v4
+run: bash build-ios.sh
+uses: actions/upload-artifact@v4
+  with:
+    name: RDO-HQ-iOS
+    path: RDO-HQ-v3.ipa
